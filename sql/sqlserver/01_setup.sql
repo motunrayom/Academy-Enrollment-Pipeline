@@ -2,7 +2,7 @@
    SQL Server edition: database objects used by the SSIS package
    (ssis/AcademyEnrollment/AcademyEnrollment/StudentData.dtsx).
 
-      Flow:  full-year export (.xlsx) --SSIS--> dbo.tmp_studentData (staging, made by the package)
+   Flow:  full-year export (.xlsx) --SSIS--> dbo.tmp_studentData (staging, made by the package)
                                    --EXEC prc_StudentData--> dbo.StudentData (clean)
 
    StudentData is the one data table: the dashboard reads only it. The others
@@ -73,7 +73,6 @@ CREATE TABLE dbo.badRow_StudentData (
     [Excel Source.GradeId]  FLOAT          NULL
 );
 GO
-
 
 /* ---------------------------------------------------------------- process log */
 IF OBJECT_ID('dbo.process_log') IS NOT NULL DROP TABLE dbo.process_log;
@@ -150,7 +149,7 @@ BEGIN
             g.GradeId,
             g.GradeName,
             NULLIF(UPPER(TRIM(s.Stream)), '')
-                FROM (
+            FROM (
             -- One row per pupil per day: the export sometimes repeats rows.
             SELECT *, ROW_NUMBER() OVER (PARTITION BY CAST(SnapshotDate AS DATE), PupilID
                                          ORDER BY (SELECT NULL)) AS rn

@@ -541,12 +541,16 @@ def write_full_year_xlsx(rows, path: Path) -> Path:
     df.to_excel(path, index=False, sheet_name="Data")
     return path
 
+
 def generate(cfg: Config = Config(), out_dir: Path = DEFAULT_OUT, truth_dir: Path = DEFAULT_TRUTH,
              xlsx_month: str | None = None, xlsx_all: bool = False) -> dict:
     rows, manifest, truth_pupils = Generator(cfg).run()
     paths = write_exports(rows, Path(out_dir), xlsx_month)
     if xlsx_all:
         paths.append(write_full_year_xlsx(rows, Path(out_dir) / "academy_snapshots_full_year.xlsx"))
+    truth_dir = Path(truth_dir)
+    truth_dir.mkdir(parents=True, exist_ok=True)
+    (truth_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))    
     with open(truth_dir / "pupils.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(truth_pupils[0]))
         w.writeheader()

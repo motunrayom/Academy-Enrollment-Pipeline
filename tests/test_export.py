@@ -47,3 +47,4 @@ def test_rows_are_clean_and_unique(exported):
     assert all(r["PupilID"].isdigit() for r in rows)
     assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["SnapshotDate"]) for r in rows)
     assert {r["Stream"] for r in rows} <= set("ABCDEFGH") | {""}
+    
