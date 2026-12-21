@@ -13,45 +13,32 @@ The report reads `dbo.StudentData` table from SQL Server. The table has ten colu
 | GradeName | Text | Baby Class … Primary 7 |
 | Stream | Text | A |
 
-## 2. Parameters
+## 1. Parameters
 
-In Power BI Desktop, **Transform data → Manage parameters → New**, four Text parameters:
+In Power BI Desktop, **Transform data → Manage parameters → New**, two Text parameters:
 
-| Name | Value now | Value later |
-|---|---|---|
-| `DataSource` | `CSV` | `SQL Server` |
-| `CsvPath` | `C:\data\StudentData.csv` | (unused) |
-| `SqlServer` | `localhost` | your server |
-| `SqlDatabase` | `AcademyDW` | `AcademyDW` |
+| Name | Value |
+|---|---|
+| `SqlServer` | your server, e.g. `localhost` |
+| `SqlDatabase` | `AcademyDW` |
 
-## 3. The StudentData query
+## 2. The StudentData query
 
 **New source → Blank query**, name it `StudentData`, open **Advanced editor** and paste:
 
 ```
 let
-    FromCsv = Table.PromoteHeaders(
-        Csv.Document(File.Contents(CsvPath), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-        [PromoteAllScalars = true]
-    ),
-    FromSql = Sql.Database(SqlServer, SqlDatabase){[Schema = "dbo", Item = "StudentData"]}[Data],
-    Source = if DataSource = "SQL Server" then FromSql else FromCsv,
+    Source = Sql.Database(SqlServer, SqlDatabase){[Schema = "dbo", Item = "StudentData"]}[Data],
     Typed = Table.TransformColumnTypes(Source, {
         {"SnapshotDate", type date}, {"AcademyName", type text}, {"PupilID", type text},
         {"FirstName", type text}, {"MiddleName", type text}, {"LastName", type text},
         {"Status", type text}, {"GradeId", Int64.Type}, {"GradeName", type text}, {"Stream", type text}
-    }),
-    Blanks = Table.ReplaceValue(Typed, "", null, Replacer.ReplaceValue,
-        {"FirstName", "MiddleName", "LastName", "Stream"})
+    })
 in
-    Blanks
+    Typed
 ```
 
-Only the branch that `DataSource` picks is evaluated. The last step makes the CSV's empty cells NULL, as they are in SQL Server.
-
-**To switch to SQL Server later:** set `DataSource` to `SQL Server`, enter your SQL Server credentials when Power BI asks, and press **Refresh**.
-
-## 4. Grade order and school level
+## 3. Grade order and school level
 
 On `StudentData`, **New column**:
 
@@ -63,7 +50,7 @@ SchoolLevel = IF ( StudentData[GradeOrder] <= 3, "Pre-primary", "Primary" )
 
 Then select `GradeName` → **Column tools → Sort by column → GradeOrder**.
 
-## 5. Terms and calendar
+## 4. Terms and calendar
 
 **Home → Enter data**, a table named `Terms` (set `Start` and `End` to Date):
 
@@ -87,7 +74,7 @@ ADDCOLUMNS (
 
 Relationship: `Dates[Date]` (one) → `StudentData[SnapshotDate]` (many). Use `Dates` columns in slicers and on axes.
 
-## 6. Measures
+## 5. Measures
 
 Headcounts are snapshots: each is taken on the last day of the selection, never added across days.
 
@@ -148,9 +135,9 @@ RETURN
 
 With one academy selected, joiners and leavers include pupils transferring in and out of it.
 
-## 7. Check the switch
+## 6. Check the numbers
 
-With `Dates[Date]` set to 15 Oct 2025 and all academies, the CSV gives:
+With `Dates[Date]` set to 15 Oct 2025 and all academies, the report should give:
 
 | Measure | Value |
 |---|---|
@@ -160,5 +147,3 @@ With `Dates[Date]` set to 15 Oct 2025 and all academies, the CSV gives:
 | On Roll At Term Start | 4,376 |
 | Change Since Term Start | +99 |
 | Joiners This Term | 151 |
-
-After switching to SQL Server and refreshing, the same date should give the same values. If they match, the switch is complete. The only difference between the two sources is name casing, which no visual uses.

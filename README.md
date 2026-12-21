@@ -21,7 +21,7 @@ flowchart LR
 | SSIS + T-SQL | the full-year Excel file | `dbo.StudentData` in SQL Server | Windows with SQL Server 2017+ |
 | Python + DuckDB | the same Excel file (or the monthly CSVs) | `StudentData` view in `warehouse/students.duckdb` | any machine |
 
-Both routes apply the same cleaning, and `StudentData` has the same columns and types in both. The Power BI report switches from the CSV copy to SQL Server by changing one parameter: [docs/power_bi.md](docs/power_bi.md).
+Both routes apply the same cleaning, and `StudentData` has the same columns and types in both. The Power BI report setup is in [docs/power_bi.md](docs/power_bi.md).
 
 ## What's in it
 
@@ -92,7 +92,7 @@ The full list, with row counts, is in [docs/data_quality.md](docs/data_quality.m
 | `v_academy_reporting` | First and last export per academy; flags academies that stop |
 | `v_possible_duplicate_registrations` | Two IDs with the same name in the same class on the same days |
 | `v_missing_export_days` | School days with no export |
-| `StudentData` | The same flat table as SQL Server's `dbo.StudentData`; exported to CSV for Power BI |
+| `StudentData` | The same flat table as SQL Server's dbo.StudentData, built by the Python route |
 
 ## Questions it answers
 
@@ -125,5 +125,5 @@ tests/               test_transform.py, test_pipeline.py, test_generator.py
 - [x] Synthetic school year with known truth
 - [x] SQL Server / SSIS edition
 - [x] One Excel file for both routes; StudentData identical in SQL Server and DuckDB
-- [ ] Power BI report on StudentData (CSV now, SQL Server later)
+- [ ] Power BI report on StudentData
 - [ ] Academy master data (region, opening date) as a second source
