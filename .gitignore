@@ -29,4 +29,3 @@ Thumbs.db
 # Generated data (python -m datagen.generate)
 data/raw/exports/
 data/raw/_truth/
-data/StudentData.csv

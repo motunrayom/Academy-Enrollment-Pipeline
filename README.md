@@ -6,24 +6,22 @@ The schools and pupils are synthetic. A generator in this repo creates a full sc
 
 ## How the pieces fit
 
-One Excel file feeds two loads that end in the same `StudentData` table. Power BI reads that table, from a CSV file today and from SQL Server once it is set up.
+One Excel file feeds two loads that end in the same `StudentData` table. Power BI reads that table from SQL Server.
 
 ```mermaid
 flowchart LR
     G[datagen] --> X[academy_snapshots_full_year.xlsx]
     X --> S[SSIS package] --> SQL[(SQL Server<br/>dbo.StudentData)]
     X --> P[Python pipeline] --> DW[(DuckDB<br/>StudentData view)]
-    DW --> C[StudentData.csv]
-    C -. today .-> BI[Power BI]
-    SQL -. when ready .-> BI
+    SQL --> BI[Power BI]
 ```
 
 | Route | Input | Output | Runs on |
 |-------|-------|--------|---------|
 | SSIS + T-SQL | the full-year Excel file | `dbo.StudentData` in SQL Server | Windows with SQL Server 2017+ |
-| Python + DuckDB | the same Excel file (or the monthly CSVs) | `StudentData` view in `warehouse/students.duckdb`, and `data/StudentData.csv` | any machine |
+| Python + DuckDB | the same Excel file (or the monthly CSVs) | `StudentData` view in `warehouse/students.duckdb` | any machine |
 
-Both routes apply the same cleaning, and `StudentData` has the same columns and types in both. A test checks the CSV's columns against `sql/sqlserver/01_setup.sql`. So the Power BI report switches from the CSV to SQL Server by changing one parameter: [docs/power_bi.md](docs/power_bi.md).
+Both routes apply the same cleaning, and `StudentData` has the same columns and types in both. The Power BI report switches from the CSV copy to SQL Server by changing one parameter: [docs/power_bi.md](docs/power_bi.md).
 
 ## What's in it
 
@@ -66,8 +64,7 @@ flowchart LR
 pip install -e ".[dev]"
 academy-generate --xlsx-all         # monthly CSVs + data/raw/exports/academy_snapshots_full_year.xlsx
 academy-load --input data/raw/exports/academy_snapshots_full_year.xlsx --full-refresh
-academy-export                      # data/StudentData.csv, for Power BI
-pytest                              # 40 tests, about 15 seconds
+pytest                              # 38 tests, about 15 seconds
 ```
 
 `academy-load` reads the same Excel file as the SSIS package, in about a minute. Without `--input` it loads the monthly CSVs, which is faster. For the SSIS route, see [ssis/README.md](ssis/README.md).
@@ -119,7 +116,7 @@ ssis/                SSIS project for the SQL Server edition (see ssis/README.md
 data/reference/      grades.csv
 data/raw/            generated exports and truth files (not committed)
 docs/                data_quality.md, power_bi.md
-tests/               test_transform.py, test_pipeline.py, test_generator.py, test_export.py
+tests/               test_transform.py, test_pipeline.py, test_generator.py
 ```
 
 ## Roadmap

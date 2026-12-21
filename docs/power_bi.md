@@ -1,6 +1,6 @@
 # Power BI on StudentData
 
-The report reads one table, `StudentData`. Today it comes from `data/StudentData.csv`. Once SQL Server is set up, it comes from `dbo.StudentData`. Both have the same ten columns and types, so switching is one parameter change: the model, measures and visuals stay as they are.
+The report reads `dbo.StudentData` table from SQL Server. The table has ten columns.
 
 | Column | Type | Example |
 |---|---|---|
@@ -12,16 +12,6 @@ The report reads one table, `StudentData`. Today it comes from `data/StudentData
 | GradeId | Whole number | 16, 15, 1, 2…8 |
 | GradeName | Text | Baby Class … Primary 7 |
 | Stream | Text | A |
-
-## 1. Make the CSV
-
-```bash
-academy-generate --xlsx-all
-academy-load --input data/raw/exports/academy_snapshots_full_year.xlsx --full-refresh
-academy-export
-```
-
-This writes `data/StudentData.csv`: 917,603 rows, about 70 MB.
 
 ## 2. Parameters
 
