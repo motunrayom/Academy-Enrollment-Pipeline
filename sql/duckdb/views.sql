@@ -160,7 +160,6 @@ WHERE s.next_date IS NOT NULL
   AND s.next_date - s.full_date < 14
   AND isodow(gap.d) <= 5;
 
-
 -- The same table SQL Server holds (dbo.StudentData, sql/sqlserver/01_setup.sql):
 -- one flat row per pupil per school day, with the same column names, types and
 -- cleaning (academy names upper-cased, code removed). A report built on its CSV

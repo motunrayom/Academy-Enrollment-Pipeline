@@ -149,7 +149,7 @@ BEGIN
             g.GradeId,
             g.GradeName,
             NULLIF(UPPER(TRIM(s.Stream)), '')
-            FROM (
+        FROM (
             -- One row per pupil per day: the export sometimes repeats rows.
             SELECT *, ROW_NUMBER() OVER (PARTITION BY CAST(SnapshotDate AS DATE), PupilID
                                          ORDER BY (SELECT NULL)) AS rn

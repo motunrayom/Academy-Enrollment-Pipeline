@@ -4,8 +4,6 @@ The same load built on SQL Server Integration Services. `AcademyEnrollment/Acade
 
 ## Control flow
 
-## Control flow
-
 1. **Truncate staging table.** Creates `dbo.tmp_studentData`, or empties it if it already exists.
 2. **Load Data** (data flow):
    - Excel Source reads the file at the package parameter `ExcelFilePath`, sheet `Data`.
@@ -32,10 +30,10 @@ The Excel source needs the Microsoft ACE OLE DB 12.0 provider, and its bitness h
 `StudentData` is the one data table, and the only one the dashboard reads. The other three are working tables: `tmp_studentData` (staging), `badRow_StudentData` (rows SSIS could not load) and `process_log` (one row per procedure run).
 
 ## Differences from the Python edition
+`StudentData` has the same columns, types and rows in both editions (see the DuckDB `StudentData` view).
 
 - **One file per run, full reload.** The procedure reloads `StudentData` completely; the Python edition replaces only the dates in each file.
 - **Staging types.** `PupilID` and `GradeId` are staged as FLOAT because the package creates the table that way. The procedure converts them safely, but `NVARCHAR(50)` staging columns would be cleaner. That needs the data flow metadata refreshed in Visual Studio.
 - **No academy code.** The package drops the code before staging, so this edition doesn't keep it.
 - **Name casing.** Names keep the casing they were typed with (`TIMOTHY`); the Python edition fixes it (`Timothy`). The dashboard doesn't show names, so this is the only difference in values.
 - **Not yet run end to end.** The package and procedure haven't been run against the synthetic exports yet.
-`StudentData` has the same columns, types and rows in both editions (see the DuckDB `StudentData` view).
