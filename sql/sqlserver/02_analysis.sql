@@ -29,19 +29,22 @@ WHERE GradeId = @grade_id AND SnapshotDate = @as_of_date
 GROUP BY Status
 ORDER BY pupils DESC;
 
--- 5. Year-end rollover by grade
-SELECT g.GradeName AS grade_last_year,
-       SUM(CASE WHEN ga.GradeOrder = g.GradeOrder + 1 THEN 1 ELSE 0 END) AS promoted,
-       SUM(CASE WHEN ga.GradeOrder = g.GradeOrder     THEN 1 ELSE 0 END) AS repeating,
-       SUM(CASE WHEN a.PupilID IS NULL                THEN 1 ELSE 0 END) AS not_returned
-FROM dbo.StudentData b
-JOIN dbo.ref_grade g ON g.GradeId = b.GradeId
-LEFT JOIN dbo.StudentData a
+-- 5. Year-end rollover by grade (grade order: Baby 1, Middle 2, Top 3, Primary 1-7 = 4-10)
+WITH graded AS (
+    SELECT PupilID, SnapshotDate, Status, GradeName,
+           CASE GradeId WHEN 16 THEN 1 WHEN 15 THEN 2 WHEN 1 THEN 3 ELSE GradeId + 2 END AS GradeOrder
+    FROM dbo.StudentData
+)
+SELECT b.GradeName AS grade_last_year,
+       SUM(CASE WHEN a.GradeOrder = b.GradeOrder + 1 THEN 1 ELSE 0 END) AS promoted,
+       SUM(CASE WHEN a.GradeOrder = b.GradeOrder     THEN 1 ELSE 0 END) AS repeating,
+       SUM(CASE WHEN a.PupilID IS NULL               THEN 1 ELSE 0 END) AS not_returned
+FROM graded b
+LEFT JOIN graded a
        ON a.PupilID = b.PupilID AND a.SnapshotDate = @new_year_date
-LEFT JOIN dbo.ref_grade ga ON ga.GradeId = a.GradeId
 WHERE b.SnapshotDate = @year_end_date AND b.Status <> 'Withdrawn'
-GROUP BY g.GradeName, g.GradeOrder
-ORDER BY g.GradeOrder;
+GROUP BY b.GradeName, b.GradeOrder
+ORDER BY b.GradeOrder;
 
 -- 6. Distinct pupils in a grade during a month
 SELECT COUNT(DISTINCT PupilID) AS pupils

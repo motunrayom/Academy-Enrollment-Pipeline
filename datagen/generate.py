@@ -3,6 +3,7 @@
     python -m datagen.generate                      # default: 32 academies, Feb 2025 - Feb 2026
     python -m datagen.generate --academies 8 --seed 7 --out /tmp/exports
     python -m datagen.generate --xlsx-month 2025-02 # also write that month as .xlsx (for SSIS)
+    python -m datagen.generate --xlsx-all           # also write the whole year as one .xlsx (for SSIS)
 
 Output: one CSV per month in data/raw/exports/, laid out like an export from a
 school management system (one row per pupil per school day). A manifest with
@@ -527,13 +528,25 @@ def write_exports(rows, out_dir: Path, xlsx_month: str | None = None) -> list[Pa
     return paths
 
 
+def write_full_year_xlsx(rows, path: Path) -> Path:
+    """Every row in one workbook (sheet "Data"), so the SSIS package can load the
+    whole year in one run. Excel holds at most 1,048,576 rows per sheet."""
+    import pandas as pd
+    if len(rows) >= 1_048_576:
+        raise ValueError(f"{len(rows):,} rows do not fit in one Excel sheet; use fewer academies")
+    df = pd.DataFrame(rows, columns=COLUMNS)
+    df["SnapshotDate"] = pd.to_datetime(df["SnapshotDate"], errors="coerce")
+    df["PupilID"] = pd.to_numeric(df["PupilID"], errors="coerce")
+    df["GradeId"] = pd.to_numeric(df["GradeId"], errors="coerce")
+    df.to_excel(path, index=False, sheet_name="Data")
+    return path
+
 def generate(cfg: Config = Config(), out_dir: Path = DEFAULT_OUT, truth_dir: Path = DEFAULT_TRUTH,
-             xlsx_month: str | None = None) -> dict:
+             xlsx_month: str | None = None, xlsx_all: bool = False) -> dict:
     rows, manifest, truth_pupils = Generator(cfg).run()
     paths = write_exports(rows, Path(out_dir), xlsx_month)
-    truth_dir = Path(truth_dir)
-    truth_dir.mkdir(parents=True, exist_ok=True)
-    (truth_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    if xlsx_all:
+        paths.append(write_full_year_xlsx(rows, Path(out_dir) / "academy_snapshots_full_year.xlsx"))
     with open(truth_dir / "pupils.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(truth_pupils[0]))
         w.writeheader()
@@ -550,9 +563,10 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--truth", type=Path, default=DEFAULT_TRUTH)
     ap.add_argument("--xlsx-month", help="also write this month (YYYY-MM) as .xlsx, e.g. for the SSIS package")
+    ap.add_argument("--xlsx-all", action="store_true", help="also write the whole year as one .xlsx, for the SSIS package")
     args = ap.parse_args(argv)
     cfg = Config(seed=args.seed, academies=args.academies, mean_pupils=args.mean_pupils)
-    m = generate(cfg, args.out, args.truth, args.xlsx_month)
+    m = generate(cfg, args.out, args.truth, args.xlsx_month, args.xlsx_all)
     print(f"{m['rows']:,} rows, {m['pupils']:,} pupils, {m['academies']} academies, "
           f"{m['snapshot_dates']} school days -> {len(m['files'])} files in {args.out}")
     return 0

@@ -2,15 +2,24 @@
    SQL Server edition: database objects used by the SSIS package
    (ssis/AcademyEnrollment/AcademyEnrollment/StudentData.dtsx).
 
-   Flow:  export (.xlsx) --SSIS--> dbo.tmp_studentData (staging, recreated by the package)
-                         --EXEC prc_StudentData--> dbo.StudentData (clean)
+      Flow:  full-year export (.xlsx) --SSIS--> dbo.tmp_studentData (staging, made by the package)
+                                   --EXEC prc_StudentData--> dbo.StudentData (clean)
+
+   StudentData is the one data table: the dashboard reads only it. The others
+   are working tables: staging and badRow_StudentData for SSIS, process_log
+   for the procedure's run history.
+
+   Needs SQL Server 2017 or later (TRIM, TRANSLATE).
 
    Design notes
    - PupilID: the package stages it as FLOAT. An implicit FLOAT -> VARCHAR
      conversion turns 512345678 into '5.12346e+008' and merges different
      pupils, so it is converted through BIGINT.
-   - Grade names come from ref_grade, keyed on GradeId, so 'Primary1' and
-     'Primary 1' can't drift apart.
+   - Rows with no date or no pupil ID are skipped, and a pupil repeated on the
+     same day is loaded once (StudentData's key is SnapshotDate + PupilID).
+   - Grade names come from the GradeId, through a fixed list in the procedure,
+     so 'Primary1' and 'Primary 1' can't drift apart. Rows with a GradeId not
+     in the list are skipped.
    - The academy code suffix ('Kalumba-KL') is stripped here as well as in the
      package, so the procedure also works if staging is loaded another way.
    - Names: digits and symbols removed, repeated spaces collapsed, empty -> NULL.
@@ -26,28 +35,6 @@ IF DB_ID('AcademyDW') IS NULL
     CREATE DATABASE AcademyDW;
 GO
 USE AcademyDW;
-GO
-
-/* ---------------------------------------------------------------- reference */
-IF OBJECT_ID('dbo.ref_grade') IS NOT NULL DROP TABLE dbo.ref_grade;
-GO
-CREATE TABLE dbo.ref_grade (
-    GradeId      INT          NOT NULL PRIMARY KEY,
-    GradeName    VARCHAR(50)  NOT NULL,
-    GradeOrder   INT          NOT NULL,
-    SchoolLevel  VARCHAR(20)  NOT NULL
-);
-INSERT INTO dbo.ref_grade (GradeId, GradeName, GradeOrder, SchoolLevel) VALUES
-    (16, 'Baby Class',   1, 'Pre-primary'),
-    (15, 'Middle Class', 2, 'Pre-primary'),
-    ( 1, 'Top Class',    3, 'Pre-primary'),
-    ( 2, 'Primary 1',    4, 'Primary'),
-    ( 3, 'Primary 2',    5, 'Primary'),
-    ( 4, 'Primary 3',    6, 'Primary'),
-    ( 5, 'Primary 4',    7, 'Primary'),
-    ( 6, 'Primary 5',    8, 'Primary'),
-    ( 7, 'Primary 6',    9, 'Primary'),
-    ( 8, 'Primary 7',   10, 'Primary');
 GO
 
 /* ---------------------------------------------------------------- clean table */
@@ -67,6 +54,26 @@ CREATE TABLE dbo.StudentData (
     CONSTRAINT PK_StudentData PRIMARY KEY (SnapshotDate, PupilID)
 );
 GO
+
+/* ---------------------------------------------------------------- SSIS error rows */
+-- The package's "Load rows with error" output writes here; it does not create it.
+IF OBJECT_ID('dbo.badRow_StudentData') IS NULL
+CREATE TABLE dbo.badRow_StudentData (
+    SnapshotDate            DATETIME       NULL,
+    AcademyName             NVARCHAR(255)  NULL,
+    FirstName               NVARCHAR(255)  NULL,
+    MiddleName              NVARCHAR(255)  NULL,
+    LastName                NVARCHAR(255)  NULL,
+    Status                  NVARCHAR(255)  NULL,
+    GradeName               NVARCHAR(255)  NULL,
+    Stream                  NVARCHAR(255)  NULL,
+    ErrorCode               INT            NULL,
+    ErrorColumn             INT            NULL,
+    [Excel Source.PupilID]  FLOAT          NULL,
+    [Excel Source.GradeId]  FLOAT          NULL
+);
+GO
+
 
 /* ---------------------------------------------------------------- process log */
 IF OBJECT_ID('dbo.process_log') IS NOT NULL DROP TABLE dbo.process_log;
@@ -143,10 +150,20 @@ BEGIN
             g.GradeId,
             g.GradeName,
             NULLIF(UPPER(TRIM(s.Stream)), '')
-        FROM dbo.tmp_studentData s
-        JOIN dbo.ref_grade g ON g.GradeId = CAST(s.GradeId AS INT)
-        WHERE s.SnapshotDate IS NOT NULL
-          AND s.PupilID IS NOT NULL;
+                FROM (
+            -- One row per pupil per day: the export sometimes repeats rows.
+            SELECT *, ROW_NUMBER() OVER (PARTITION BY CAST(SnapshotDate AS DATE), PupilID
+                                         ORDER BY (SELECT NULL)) AS rn
+            FROM dbo.tmp_studentData
+            WHERE SnapshotDate IS NOT NULL
+              AND PupilID IS NOT NULL
+        ) s
+        JOIN (VALUES
+            (16, 'Baby Class'), (15, 'Middle Class'), (1, 'Top Class'),
+            (2, 'Primary 1'), (3, 'Primary 2'), (4, 'Primary 3'), (5, 'Primary 4'),
+            (6, 'Primary 5'), (7, 'Primary 6'), (8, 'Primary 7')
+        ) AS g (GradeId, GradeName) ON g.GradeId = CAST(s.GradeId AS INT)
+        WHERE s.rn = 1;
 
         SET @rows_processed = @@ROWCOUNT;
         SELECT @max_date = MAX(SnapshotDate) FROM dbo.StudentData;

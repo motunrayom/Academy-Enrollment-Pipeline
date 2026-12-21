@@ -4,6 +4,27 @@ A data pipeline for a network of primary schools. Every school day the school ma
 
 The schools and pupils are synthetic. A generator in this repo creates a full school year (February 2025 to February 2026, 33 academies, about 5,700 pupils, 920k rows) with realistic patterns, and with the kinds of mistakes real exports contain. Because the generator also records the true values, the tests can check that the pipeline recovers them.
 
+## How the pieces fit
+
+One Excel file feeds two loads that end in the same `StudentData` table. Power BI reads that table, from a CSV file today and from SQL Server once it is set up.
+
+```mermaid
+flowchart LR
+    G[datagen] --> X[academy_snapshots_full_year.xlsx]
+    X --> S[SSIS package] --> SQL[(SQL Server<br/>dbo.StudentData)]
+    X --> P[Python pipeline] --> DW[(DuckDB<br/>StudentData view)]
+    DW --> C[StudentData.csv]
+    C -. today .-> BI[Power BI]
+    SQL -. when ready .-> BI
+```
+
+| Route | Input | Output | Runs on |
+|-------|-------|--------|---------|
+| SSIS + T-SQL | the full-year Excel file | `dbo.StudentData` in SQL Server | Windows with SQL Server 2017+ |
+| Python + DuckDB | the same Excel file (or the monthly CSVs) | `StudentData` view in `warehouse/students.duckdb`, and `data/StudentData.csv` | any machine |
+
+Both routes apply the same cleaning, and `StudentData` has the same columns and types in both. A test checks the CSV's columns against `sql/sqlserver/01_setup.sql`. So the Power BI report switches from the CSV to SQL Server by changing one parameter: [docs/power_bi.md](docs/power_bi.md).
+
 ## What's in it
 
 | Part | Stack | What it does |
@@ -42,14 +63,16 @@ flowchart LR
 ## Quick start
 
 ```bash
-pip install -r requirements.txt
-python -m datagen.generate          # writes data/raw/exports/academy_snapshots_YYYY-MM.csv
-python -m pipeline.run              # loads every export into warehouse/students.duckdb
-pytest                              # 38 tests, about 10 seconds
-duckdb warehouse/students.duckdb < sql/duckdb/analysis.sql
+pip install -e ".[dev]"
+academy-generate --xlsx-all         # monthly CSVs + data/raw/exports/academy_snapshots_full_year.xlsx
+academy-load --input data/raw/exports/academy_snapshots_full_year.xlsx --full-refresh
+academy-export                      # data/StudentData.csv, for Power BI
+pytest                              # 40 tests, about 15 seconds
 ```
 
-The generator takes `--seed`, `--academies` and `--mean-pupils`. The pipeline takes `--input` (a file or a folder) and `--full-refresh`.
+`academy-load` reads the same Excel file as the SSIS package, in about a minute. Without `--input` it loads the monthly CSVs, which is faster. For the SSIS route, see [ssis/README.md](ssis/README.md).
+
+The generator takes `--seed`, `--academies` and `--mean-pupils`. To run the analysis queries, use the [DuckDB command-line tool](https://duckdb.org/docs/installation/) (`duckdb warehouse/students.duckdb < sql/duckdb/analysis.sql`) or any DuckDB client.
 
 ## What the pipeline cleans
 
@@ -72,6 +95,7 @@ The full list, with row counts, is in [docs/data_quality.md](docs/data_quality.m
 | `v_academy_reporting` | First and last export per academy; flags academies that stop |
 | `v_possible_duplicate_registrations` | Two IDs with the same name in the same class on the same days |
 | `v_missing_export_days` | School days with no export |
+| `StudentData` | The same flat table as SQL Server's `dbo.StudentData`; exported to CSV for Power BI |
 
 ## Questions it answers
 
@@ -88,14 +112,14 @@ From `sql/duckdb/analysis.sql`. Dates and grade are variables at the top of the 
 
 ```
 datagen/             synthetic data generator (generate.py, names.py)
-pipeline/            extract.py, transform.py, load.py, run.py
+pipeline/            extract.py, transform.py, load.py, run.py, export.py
 sql/duckdb/          schema.sql, views.sql, analysis.sql
 sql/sqlserver/       00_eda.sql, 01_setup.sql (tables + procedure), 02_analysis.sql
 ssis/                SSIS project for the SQL Server edition (see ssis/README.md)
 data/reference/      grades.csv
 data/raw/            generated exports and truth files (not committed)
-docs/                data_quality.md
-tests/               test_transform.py, test_pipeline.py, test_generator.py
+docs/                data_quality.md, power_bi.md
+tests/               test_transform.py, test_pipeline.py, test_generator.py, test_export.py
 ```
 
 ## Roadmap
@@ -103,5 +127,6 @@ tests/               test_transform.py, test_pipeline.py, test_generator.py
 - [x] Star schema, cleaning rules, run logging
 - [x] Synthetic school year with known truth
 - [x] SQL Server / SSIS edition
-- [ ] Dashboard on the reporting views
+- [x] One Excel file for both routes; StudentData identical in SQL Server and DuckDB
+- [ ] Power BI report on StudentData (CSV now, SQL Server later)
 - [ ] Academy master data (region, opening date) as a second source

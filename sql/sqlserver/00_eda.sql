@@ -36,11 +36,10 @@ FROM dbo.tmp_studentData GROUP BY Stream COLLATE Latin1_General_CS_AS ORDER BY s
 SELECT CAST(GradeId AS INT) AS grade_id, GradeName, COUNT(*) AS n
 FROM dbo.tmp_studentData GROUP BY CAST(GradeId AS INT), GradeName ORDER BY grade_id, GradeName;
 
--- Grade IDs with no entry in the reference table
-SELECT DISTINCT CAST(s.GradeId AS INT) AS grade_id
-FROM dbo.tmp_studentData s
-LEFT JOIN dbo.ref_grade g ON g.GradeId = CAST(s.GradeId AS INT)
-WHERE g.GradeId IS NULL;
+-- Grade IDs the procedure doesn't know (it skips those rows)
+SELECT DISTINCT CAST(GradeId AS INT) AS grade_id
+FROM dbo.tmp_studentData
+WHERE CAST(GradeId AS INT) NOT IN (16, 15, 1, 2, 3, 4, 5, 6, 7, 8) OR GradeId IS NULL;
 
 -- Academy spellings: the same academy with and without a code suffix.
 -- (The SSIS package strips the suffix on the way in, so check the source file

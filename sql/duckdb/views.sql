@@ -159,3 +159,26 @@ FROM snapshot_dates s,
 WHERE s.next_date IS NOT NULL
   AND s.next_date - s.full_date < 14
   AND isodow(gap.d) <= 5;
+
+
+-- The same table SQL Server holds (dbo.StudentData, sql/sqlserver/01_setup.sql):
+-- one flat row per pupil per school day, with the same column names, types and
+-- cleaning (academy names upper-cased, code removed). A report built on its CSV
+-- export can switch to SQL Server without changes.
+CREATE OR REPLACE VIEW StudentData AS
+SELECT
+    d.full_date           AS SnapshotDate,
+    UPPER(a.academy_name) AS AcademyName,
+    f.pupil_id            AS PupilID,
+    p.first_name          AS FirstName,
+    p.middle_name         AS MiddleName,
+    p.last_name           AS LastName,
+    f.status              AS Status,
+    f.grade_key           AS GradeId,
+    g.grade_name          AS GradeName,
+    f.stream              AS Stream
+FROM fact_pupil_snapshot f
+JOIN dim_date    d ON d.date_key    = f.date_key
+JOIN dim_academy a ON a.academy_key = f.academy_key
+JOIN dim_grade   g ON g.grade_key   = f.grade_key
+JOIN dim_pupil   p ON p.pupil_id    = f.pupil_id;
