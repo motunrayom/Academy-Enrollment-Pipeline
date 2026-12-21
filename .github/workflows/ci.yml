@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests (unit, generator, end-to-end against generated truth)
+        run: pytest -q
+      - name: Generate a school year
+        run: python -m datagen.generate
+      - name: Build the warehouse
+        run: python -m pipeline.run
+      - name: Run the analysis queries
+        run: |
+          python - <<'EOF'
+          import duckdb
+          con = duckdb.connect("warehouse/students.duckdb")
+          for stmt in open("sql/duckdb/analysis.sql").read().split(";"):
+              if any(l.strip() and not l.strip().startswith("--") for l in stmt.splitlines()):
+                  rel = con.execute(stmt)
+                  if rel.description and rel.description[0][0] != "Success":
+                      print(rel.fetchdf().to_string(index=False), end="\n\n")
+          EOF

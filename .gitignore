@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Warehouse output (rebuilt by `python -m pipeline.run`)
+warehouse/
+*.duckdb
+*.duckdb.wal
+
+# Visual Studio / SSDT build output and user state
+.vs/
+bin/
+obj/
+*.suo
+*.user
+*.ispac
+
+# Office lock files
+~$*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated data (python -m datagen.generate)
+data/raw/exports/
+data/raw/_truth/

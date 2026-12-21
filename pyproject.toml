@@ -1,0 +1,18 @@
+[project]
+name = "academy-enrollment-pipeline"
+version = "0.1.0"
+description = "Daily pupil snapshots from a network of schools -> cleaned, tested star schema in DuckDB"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "duckdb>=1.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: generates and loads a small school year"]

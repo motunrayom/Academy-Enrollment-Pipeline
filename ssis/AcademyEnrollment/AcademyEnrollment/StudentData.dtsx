@@ -1,0 +1,1753 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="2/15/2025 12:34:12 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="dev-machine"
+  DTS:CreatorName="developer"
+  DTS:DTSID="{860ADA40-FA35-42FF-AFF7-D5F4EAF6EC0A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="2057"
+  DTS:ObjectName="StudentData"
+  DTS:PackageType="5"
+  DTS:VersionBuild="72"
+  DTS:VersionGUID="{21C95DC9-C4F9-4EA7-8B6A-A7CC72364AC4}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.AcademyDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{8F9FB6CB-185D-4D57-9657-52D888C45981}"
+      DTS:ObjectName="localhost.AcademyDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=AcademyDW;Provider=SQLOLEDB.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{8F9FB6CB-185D-4D57-9657-52D888C45981}localhost.test_db;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{CDAB6267-6145-4B66-86FF-8661D7723507}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[$Package::ExcelFilePath]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\data\academy_snapshots_2025-02.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:ConfigString="localhost.AcademyDW"
+      DTS:CreationName="Microsoft.LogProviderSQLServer"
+      DTS:Description="Writes log entries for events to a SQL Server database"
+      DTS:DTSID="{D12D0741-8B7F-480A-A2A8-11A9CBEBC7A4}"
+      DTS:ObjectName="SSIS log provider for SQL Server">
+      <DTS:ObjectData>
+        <InnerObject />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{2600FBFF-1C06-48FA-A500-8599B1F9BD5E}"
+      DTS:ObjectName="ExcelFilePath">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">C:\data\academy_snapshots_2025-02.xlsx</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{70A17D31-2DD4-434F-968A-CCF62FEF1F0B}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="end_date">
+      <DTS:VariableValue
+        DTS:DataType="7">2/16/2025 11:23:28 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{10189015-8E0B-49AE-BF9D-B235383DED88}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::seq_val]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="seq_val">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F0D08AFA-749F-43B4-A0BF-F4369257C726}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="start_date">
+      <DTS:VariableValue
+        DTS:DataType="7">2/16/2025 11:23:28 PM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="1">
+    <DTS:SelectedLogProviders>
+      <DTS:SelectedLogProvider
+        DTS:InstanceID="{D12D0741-8B7F-480A-A2A8-11A9CBEBC7A4}" />
+    </DTS:SelectedLogProviders>
+  </DTS:LoggingOptions>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Further Transformation"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{4fa31f74-310d-4011-acb7-ffb023745a56}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Further Transformation"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="1">
+        <DTS:Property
+          DTS:DataType="8"
+          DTS:Name="EventFilter">2,7,OnError,13,OnPostExecute</DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnError"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnPostExecute"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:SelectedLogProviders>
+          <DTS:SelectedLogProvider
+            DTS:InstanceID="{D12D0741-8B7F-480A-A2A8-11A9CBEBC7A4}" />
+        </DTS:SelectedLogProviders>
+      </DTS:LoggingOptions>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8F9FB6CB-185D-4D57-9657-52D888C45981}"
+          SQLTask:SqlStatementSource="EXEC prc_StudentData;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Data"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{2A7D6835-E183-4D84-BE1B-C8DD58BB886B}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="1">
+        <DTS:Property
+          DTS:DataType="8"
+          DTS:Name="EventFilter">2,7,OnError,13,OnPostExecute</DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnError"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnPostExecute"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+      </DTS:LoggingOptions>
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Data\Character Map"
+              componentClassID="Microsoft.CharacterMap"
+              contactInfo="Character Map;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Specifies the string operations to apply."
+              name="Character Map"
+              usesDispositions="true"
+              version="2">
+              <inputs>
+                <input
+                  refId="Package\Load Data\Character Map.Inputs[Character Map Input]"
+                  name="Character Map Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Data\Character Map.Inputs[Character Map Input].Columns[Stream]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Stream"
+                      errorOrTruncationOperation="Map Column"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Stream]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          dataType="System.UInt32"
+                          name="MapFlags"
+                          typeConverter="LCMappingType">512</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Data\Character Map.Outputs[Character Map Output]"
+                  exclusionGroup="1"
+                  name="Character Map Output"
+                  synchronousInputId="Package\Load Data\Character Map.Inputs[Character Map Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Data\Character Map.Outputs[Character Map Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Character Map Error Output"
+                  synchronousInputId="Package\Load Data\Character Map.Inputs[Character Map Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Data\Character Map.Outputs[Character Map Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Character Map.Outputs[Character Map Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Data\Character Map.Outputs[Character Map Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Character Map.Outputs[Character Map Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Data\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Data\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Data\Data Conversion.Inputs[Data Conversion Input].Columns[PupilID]"
+                      cachedDataType="r8"
+                      cachedName="PupilID"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[PupilID]" />
+                    <inputColumn
+                      refId="Package\Load Data\Data Conversion.Inputs[Data Conversion Input].Columns[GradeId]"
+                      cachedDataType="r8"
+                      cachedName="GradeId"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[GradeId]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Load Data\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[PupilID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[PupilID]"
+                      name="PupilID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[PupilID]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[GradeId]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[GradeId]"
+                      name="GradeId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[GradeId]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Data\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Load Data\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Data\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Data\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Data\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Data\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Data\Derived Column.Inputs[Derived Column Input].Columns[PupilID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="PupilID"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[PupilID]"
+                      truncationRowDisposition="RedirectRow"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[TRIM](#{Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[PupilID]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM([Data Conversion].PupilID)</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Data\Derived Column.Inputs[Derived Column Input].Columns[GradeId]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="GradeId"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[GradeId]"
+                      truncationRowDisposition="RedirectRow"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[TRIM](#{Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[GradeId]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM([Data Conversion].GradeId)</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Data\Derived Column.Inputs[Derived Column Input].Columns[AcademyName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AcademyName"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[AcademyName]"
+                      truncationRowDisposition="RedirectRow"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[FINDSTRING](#{Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[AcademyName]},"-",1) &gt; 0 ? [SUBSTRING]([TRIM](#{Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[AcademyName]}),1,[FINDSTRING](#{Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[AcademyName]},"-",1) - 1) : #{Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[AcademyName]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">FINDSTRING(AcademyName,"-",1) &gt; 0 ? SUBSTRING(TRIM(AcademyName),1,FINDSTRING(AcademyName,"-",1) - 1) : AcademyName</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Data\Derived Column.Inputs[Derived Column Input].Columns[Status]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Status"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Status]"
+                      truncationRowDisposition="RedirectRow"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[TRIM](#{Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Status]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM(Status)</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Data\Derived Column.Inputs[Derived Column Input].Columns[Stream]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Stream"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Stream]"
+                      truncationRowDisposition="RedirectRow"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[TRIM](#{Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Stream]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM(Stream)</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Data\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load Data\Derived Column.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Data\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load Data\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Data\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Data\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Data\Excel Source"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Excel Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Data$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Data\Excel Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Data\Excel Source.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[SnapshotDate]"
+                      dataType="date"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[SnapshotDate]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[SnapshotDate]"
+                      name="SnapshotDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[AcademyName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[AcademyName]"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[AcademyName]"
+                      name="AcademyName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[PupilID]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[PupilID]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[PupilID]"
+                      name="PupilID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[FirstName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[FirstName]"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[FirstName]"
+                      name="FirstName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[MiddleName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[MiddleName]"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[MiddleName]"
+                      name="MiddleName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[LastName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[LastName]"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[LastName]"
+                      name="LastName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[Status]"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Status]"
+                      name="Status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[GradeId]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[GradeId]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[GradeId]"
+                      name="GradeId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[GradeName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[GradeName]"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[GradeName]"
+                      name="GradeName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Stream]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[Stream]"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Stream]"
+                      name="Stream"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[SnapshotDate]"
+                      dataType="date"
+                      name="SnapshotDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[AcademyName]"
+                      dataType="wstr"
+                      length="255"
+                      name="AcademyName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[PupilID]"
+                      dataType="r8"
+                      name="PupilID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[FirstName]"
+                      dataType="wstr"
+                      length="255"
+                      name="FirstName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[MiddleName]"
+                      dataType="wstr"
+                      length="255"
+                      name="MiddleName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[LastName]"
+                      dataType="wstr"
+                      length="255"
+                      name="LastName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[Status]"
+                      dataType="wstr"
+                      length="255"
+                      name="Status" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[GradeId]"
+                      dataType="r8"
+                      name="GradeId" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[GradeName]"
+                      dataType="wstr"
+                      length="255"
+                      name="GradeName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Output].ExternalColumns[Stream]"
+                      dataType="wstr"
+                      length="255"
+                      name="Stream" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[SnapshotDate]"
+                      dataType="date"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[SnapshotDate]"
+                      name="SnapshotDate" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[AcademyName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[AcademyName]"
+                      name="AcademyName" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[PupilID]"
+                      dataType="r8"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[PupilID]"
+                      name="PupilID" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[FirstName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[FirstName]"
+                      name="FirstName" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[MiddleName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[MiddleName]"
+                      name="MiddleName" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[LastName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[LastName]"
+                      name="LastName" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[Status]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[Status]"
+                      name="Status" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[GradeId]"
+                      dataType="r8"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[GradeId]"
+                      name="GradeId" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[GradeName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[GradeName]"
+                      name="GradeName" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[Stream]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[Stream]"
+                      name="Stream" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Data\Load rows with error"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Load rows with error"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[badRow_StudentData]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Data\Load rows with error.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.AcademyDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.AcademyDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[AcademyName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AcademyName"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[AcademyName]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[AcademyName]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[FirstName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="FirstName"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[FirstName]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[MiddleName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="MiddleName"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[MiddleName]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[MiddleName]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[LastName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="LastName"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[LastName]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[Status]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Status"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Status]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[GradeName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="GradeName"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[GradeName]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[GradeName]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[Stream]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Stream"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[Stream]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Stream]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[SnapshotDate]"
+                      cachedDataType="date"
+                      cachedName="SnapshotDate"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[SnapshotDate]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[SnapshotDate]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[ErrorCode]"
+                      cachedDataType="i4"
+                      cachedName="ErrorCode"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
+                      lineageId="Package\Load Data\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[ErrorColumn]"
+                      cachedDataType="i4"
+                      cachedName="ErrorColumn"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[ErrorColumn]"
+                      lineageId="Package\Load Data\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[PupilID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="PupilID"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[Excel Source.PupilID]"
+                      lineageId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[PupilID]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].Columns[GradeId]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="GradeId"
+                      externalMetadataColumnId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[Excel Source.GradeId]"
+                      lineageId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[GradeId]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[SnapshotDate]"
+                      dataType="dbTimeStamp"
+                      name="SnapshotDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[AcademyName]"
+                      dataType="wstr"
+                      length="255"
+                      name="AcademyName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                      dataType="wstr"
+                      length="255"
+                      name="FirstName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[MiddleName]"
+                      dataType="wstr"
+                      length="255"
+                      name="MiddleName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                      dataType="wstr"
+                      length="255"
+                      name="LastName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
+                      dataType="wstr"
+                      length="255"
+                      name="Status" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[GradeName]"
+                      dataType="wstr"
+                      length="255"
+                      name="GradeName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[Stream]"
+                      dataType="wstr"
+                      length="255"
+                      name="Stream" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
+                      dataType="i4"
+                      name="ErrorCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[ErrorColumn]"
+                      dataType="i4"
+                      name="ErrorColumn" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[Excel Source.PupilID]"
+                      dataType="r8"
+                      name="Excel Source.PupilID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input].ExternalColumns[Excel Source.GradeId]"
+                      dataType="r8"
+                      name="Excel Source.GradeId" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Data\Load rows with error.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Data\Load rows with error.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Load rows with error.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Data\Load rows with error.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Load rows with error.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Data\Load to staging table"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Load to staging table"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[tmp_studentData]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Data\Load to staging table.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.AcademyDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.AcademyDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].Columns[PupilID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="PupilID"
+                      externalMetadataColumnId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[PupilID]"
+                      lineageId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[PupilID]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].Columns[GradeId]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="GradeId"
+                      externalMetadataColumnId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[GradeId]"
+                      lineageId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output].Columns[GradeId]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].Columns[AcademyName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AcademyName"
+                      externalMetadataColumnId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[AcademyName]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[AcademyName]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].Columns[FirstName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="FirstName"
+                      externalMetadataColumnId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[FirstName]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].Columns[MiddleName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="MiddleName"
+                      externalMetadataColumnId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[MiddleName]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[MiddleName]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].Columns[LastName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="LastName"
+                      externalMetadataColumnId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[LastName]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].Columns[Status]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Status"
+                      externalMetadataColumnId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Status]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].Columns[GradeName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="GradeName"
+                      externalMetadataColumnId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[GradeName]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[GradeName]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].Columns[Stream]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Stream"
+                      externalMetadataColumnId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[Stream]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[Stream]" />
+                    <inputColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].Columns[SnapshotDate]"
+                      cachedDataType="date"
+                      cachedName="SnapshotDate"
+                      externalMetadataColumnId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[SnapshotDate]"
+                      lineageId="Package\Load Data\Excel Source.Outputs[Excel Source Output].Columns[SnapshotDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[SnapshotDate]"
+                      dataType="dbTimeStamp"
+                      name="SnapshotDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[AcademyName]"
+                      dataType="wstr"
+                      length="255"
+                      name="AcademyName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[PupilID]"
+                      dataType="wstr"
+                      length="255"
+                      name="PupilID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                      dataType="wstr"
+                      length="255"
+                      name="FirstName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[MiddleName]"
+                      dataType="wstr"
+                      length="255"
+                      name="MiddleName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                      dataType="wstr"
+                      length="255"
+                      name="LastName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[Status]"
+                      dataType="wstr"
+                      length="255"
+                      name="Status" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[GradeId]"
+                      dataType="wstr"
+                      length="255"
+                      name="GradeId" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[GradeName]"
+                      dataType="wstr"
+                      length="255"
+                      name="GradeName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input].ExternalColumns[Stream]"
+                      dataType="wstr"
+                      length="255"
+                      name="Stream" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Data\Load to staging table.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Data\Load to staging table.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Load to staging table.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Data\Load to staging table.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Data\Load to staging table.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Data.Paths[Character Map Output]"
+              endId="Package\Load Data\Derived Column.Inputs[Derived Column Input]"
+              name="Character Map Output"
+              startId="Package\Load Data\Character Map.Outputs[Character Map Output]" />
+            <path
+              refId="Package\Load Data.Paths[Data Conversion Output]"
+              endId="Package\Load Data\Character Map.Inputs[Character Map Input]"
+              name="Data Conversion Output"
+              startId="Package\Load Data\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Load Data.Paths[Derived Column Error Output]"
+              endId="Package\Load Data\Load rows with error.Inputs[OLE DB Destination Input]"
+              name="Derived Column Error Output"
+              startId="Package\Load Data\Derived Column.Outputs[Derived Column Error Output]" />
+            <path
+              refId="Package\Load Data.Paths[Derived Column Output]"
+              endId="Package\Load Data\Load to staging table.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load Data\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Data.Paths[Excel Source Output]"
+              endId="Package\Load Data\Data Conversion.Inputs[Data Conversion Input]"
+              name="Excel Source Output"
+              startId="Package\Load Data\Excel Source.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate staging table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{BDA13172-0738-4043-BD54-859027E89493}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate staging table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="1">
+        <DTS:Property
+          DTS:DataType="8"
+          DTS:Name="EventFilter">3,7,OnError,13,OnPostExecute,12,OnPreExecute</DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnError"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnPostExecute"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnPreExecute"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:SelectedLogProviders>
+          <DTS:SelectedLogProvider
+            DTS:InstanceID="{D12D0741-8B7F-480A-A2A8-11A9CBEBC7A4}" />
+        </DTS:SelectedLogProviders>
+      </DTS:LoggingOptions>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8F9FB6CB-185D-4D57-9657-52D888C45981}"
+          SQLTask:SqlStatementSource="if exists(select * from sys.objects where object_id = object_id(N'[dbo].[tmp_studentData]') and type = N'U')&#xA;truncate table [dbo].[tmp_studentData]&#xA;else &#xA;CREATE TABLE [dbo].[tmp_studentData](&#xA;&#x9;[SnapshotDate] [datetime] NULL,&#xA;&#x9;[AcademyName] [nvarchar](255) NULL,&#xA;&#x9;[PupilID] [float] NULL,&#xA;&#x9;[FirstName] [nvarchar](255) NULL,&#xA;&#x9;[MiddleName] [nvarchar](255) NULL,&#xA;&#x9;[LastName] [nvarchar](255) NULL,&#xA;&#x9;[Status] [nvarchar](255) NULL,&#xA;&#x9;[GradeId] [float] NULL,&#xA;&#x9;[GradeName] [nvarchar](255) NULL,&#xA;&#x9;[Stream] [nvarchar](255) NULL&#xA;) ON [PRIMARY]&#xA;GO&#xA;;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{16776A66-DF81-4113-B996-AE698F4932F5}"
+      DTS:From="Package\Truncate staging table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load Data" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{438C2B0B-B240-4824-A8AE-079BEE8CFC2D}"
+      DTS:From="Package\Load Data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Further Transformation" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="189.333333333334,42.6666666666667"
+          Id="Package\Further Transformation"
+          TopLeft="196.958325482284,233.350875758095" />
+        <NodeLayout
+          Size="129.333333333334,42.6666666666667"
+          Id="Package\Load Data"
+          TopLeft="199.916659011196,116.999998715363" />
+        <NodeLayout
+          Size="185.333333333334,42.6666666666667"
+          Id="Package\Truncate staging table"
+          TopLeft="236.249989438803,14.7192982230769" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="328.91665610547,57.3859648897436">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-64.333330427607,59.6140338256195"
+              Start="0,0"
+              End="-64.333330427607,52.1140338256195">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.8070169128097" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.8070169128097"
+                    Point2="0,29.8070169128097"
+                    Point3="-4,29.8070169128097" />
+                  <mssgle:LineSegment
+                    End="-60.333330427607,29.8070169128097" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-60.333330427607,29.8070169128097"
+                    Point2="-64.333330427607,29.8070169128097"
+                    Point3="-64.333330427607,33.8070169128097" />
+                  <mssgle:LineSegment
+                    End="-64.333330427607,52.1140338256195" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="264.583325677862,159.66666538203">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="27.0416664710886,73.6842103760655"
+              Start="0,0"
+              End="27.0416664710886,66.1842103760655">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.8421051880327" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.8421051880327"
+                    Point2="0,36.8421051880327"
+                    Point3="4,36.8421051880327" />
+                  <mssgle:LineSegment
+                    End="23.0416664710886,36.8421051880327" />
+                  <mssgle:CubicBezierSegment
+                    Point1="23.0416664710886,36.8421051880327"
+                    Point2="27.0416664710886,36.8421051880327"
+                    Point3="27.0416664710886,40.8421051880327" />
+                  <mssgle:LineSegment
+                    End="27.0416664710886,66.1842103760655" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Data">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="178.666666666667,42.6666666666667"
+          Id="Package\Load Data\Load to staging table"
+          TopLeft="58.1249974016103,246.999997287989" />
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Load Data\Data Conversion"
+          TopLeft="21.8749990221113,127.263156497413" />
+        <NodeLayout
+          Size="156,42.6666666666667"
+          Id="Package\Load Data\Derived Column"
+          TopLeft="379.458316429829,81.4561405837647" />
+        <NodeLayout
+          Size="176,42.6666666666667"
+          Id="Package\Load Data\Load rows with error"
+          TopLeft="288.124987119809,274.403506886293" />
+        <NodeLayout
+          Size="150.666666666667,42.6666666666667"
+          Id="Package\Load Data\Character Map"
+          TopLeft="214.374990416691,129.315788053822" />
+        <EdgeLayout
+          Id="Package\Load Data.Paths[Derived Column Output]"
+          TopLeft="457.458316429829,124.122807250431">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-309.999985694885,122.877190037558"
+              Start="0,0"
+              End="-309.999985694885,115.377190037558">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57.4385950187788" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,57.4385950187788"
+                    Point2="0,61.4385950187788"
+                    Point3="-4,61.4385950187788" />
+                  <mssgle:LineSegment
+                    End="-305.999985694885,61.4385950187788" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-305.999985694885,61.4385950187788"
+                    Point2="-309.999985694885,61.4385950187788"
+                    Point3="-309.999985694885,65.4385950187788" />
+                  <mssgle:LineSegment
+                    End="-309.999985694885,115.377190037558" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Data.Paths[Derived Column Error Output]"
+          TopLeft="482.124983096496,124.122807250431">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-105.999995976686,150.280699635862"
+              Start="0,0"
+              End="-105.999995976686,142.780699635862">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57.0276952835987" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,57.0276952835987"
+                    Point2="0,61.0276952835987"
+                    Point3="-4,61.0276952835987" />
+                  <mssgle:LineSegment
+                    End="-101.999995976686,61.0276952835987" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-101.999995976686,61.0276952835987"
+                    Point2="-105.999995976686,61.0276952835987"
+                    Point3="-105.999995976686,65.0276952835987" />
+                  <mssgle:LineSegment
+                    End="-105.999995976686,142.780699635862" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-117.961384707093,66.0276952835987,129.9227734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Data.Paths[Data Conversion Output]"
+          TopLeft="184.541665688778,149.622805608951">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="29.833324727913,0"
+              Start="0,0"
+              End="22.333324727913,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="22.333324727913,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Data.Paths[Character Map Output]"
+          TopLeft="289.708323750024,129.315788053822">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="89.7499926798043,-26.526314136724"
+              Start="0,0"
+              End="82.2499926798043,-26.526314136724">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-22.526314136724" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-22.526314136724"
+                    Point2="0,-26.526314136724"
+                    Point3="4,-26.526314136724" />
+                  <mssgle:LineSegment
+                    End="82.2499926798043,-26.526314136724" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="142.666666666667,42.6666666666667"
+          Id="Package\Load Data\Excel Source"
+          TopLeft="216.874990304932,12.3157893384593" />
+        <EdgeLayout
+          Id="Package\Load Data.Paths[Excel Source Output]"
+          TopLeft="288.208323638265,54.982456005126">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-184.999991282821,72.280700492287"
+              Start="0,0"
+              End="-184.999991282821,64.780700492287">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.1403502461435" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.1403502461435"
+                    Point2="0,36.1403502461435"
+                    Point3="-4,36.1403502461435" />
+                  <mssgle:LineSegment
+                    End="-180.999991282821,36.1403502461435" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-180.999991282821,36.1403502461435"
+                    Point2="-184.999991282821,36.1403502461435"
+                    Point3="-184.999991282821,40.1403502461435" />
+                  <mssgle:LineSegment
+                    End="-184.999991282821,64.780700492287" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Data\Load to staging table">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Data\Load rows with error">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

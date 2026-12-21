@@ -1,0 +1,11 @@
+grade_id,grade_name,grade_order,school_level
+16,Baby Class,1,Pre-primary
+15,Middle Class,2,Pre-primary
+1,Top Class,3,Pre-primary
+2,Primary 1,4,Primary
+3,Primary 2,5,Primary
+4,Primary 3,6,Primary
+5,Primary 4,7,Primary
+6,Primary 5,8,Primary
+7,Primary 6,9,Primary
+8,Primary 7,10,Primary
