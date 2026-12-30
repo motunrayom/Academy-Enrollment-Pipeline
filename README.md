@@ -1,4 +1,4 @@
-# Academy Enrollment Pipeline
+## Academy Enrollment Pipeline
 
 This project takes daily student enrollment exports from multiple schools, cleans the data, and prepares it for reporting and analysis. This project demonstrates an end-to-end data engineering and analytics solution, covering data integration, extraction, transformation, warehousing and reporting.
 
@@ -8,7 +8,7 @@ To address this, the project simulates a real-world school enrollment environmen
 
 The project uses synthetic data representing a network of 33 academies. It covers a full academic year, from February 2025 to February 2026, with approximately 917,747 records covering 5,664 pupils.
 
-# Project Overview
+## Project Overview
 
 The pipeline provides two implementations for processing the same source data:
 
