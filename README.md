@@ -168,7 +168,7 @@ To generate the full academic year as monthly CSV files and a consolidated Excel
 academy-generate --xlsx-all
 ```
 
-The generated files will be available under in `data/raw/exports/`
+The generated files will be available in `data/raw/exports/`
 ### 4. Run the Python ETL pipeline
 
 To load the consolidated Excel file:
