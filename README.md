@@ -196,11 +196,11 @@ The repository also includes an SSIS implementation for users who want to explor
 
 To get started:
 
-1. Generate the consolidated Excel dataset using academy-generate --xlsx-all.
-2. Execute sql/sqlserver/01_setup.sql to create the database, tables and stored procedure.
-3. Open ssis/AcademyEnrollment/AcademyEnrollment.sln in Visual Studio with the SSIS Projects extension installed.
+1. Generate the consolidated Excel dataset using `academy-generate --xlsx-all`.
+2. Execute `sql/sqlserver/01_setup.sql` to create the database, tables and stored procedure.
+3. Open `ssis/AcademyEnrollment/AcademyEnrollment.sln` in Visual Studio with the SSIS Projects extension installed.
 4. Configure the SQL Server connection and Excel file path.
-5. Execute the StudentData.dtsx package.
+5. Execute the `StudentData.dtsx package`.
 
 The SSIS implementation uses a full reload rather than the date-based incremental replacement used by the Python implementation.
 
