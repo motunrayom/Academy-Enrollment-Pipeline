@@ -18,20 +18,10 @@ The pipeline provides two implementations for processing the same source data:
 
 Both approaches are designed to produce a reporting table called StudentData, which can be used as the source for Power BI reporting.
 
-## Project Composition
-
-| Part | Stack | What it does |
-|------|-------|--------------|
-| `datagen/` | Python, NumPy | Generates monthly CSV exports and a truth file |
-| `pipeline/` | Python, pandas, DuckDB | Extract → clean → star schema, with run logging and data-quality reporting |
-| `sql/duckdb/` | SQL | Schema, reporting views, analysis queries |
-| `sql/sqlserver/`, `ssis/` | T-SQL, SSIS | The same load on the Microsoft stack |
-| `tests/` | pytest | Unit tests for each cleaning rule; end-to-end checks against the generator's truth |
-
 ## Technology Stack
 
 | Area | Technology |
-|------|-------|--------------|
+|------|-------|
 | Programming | Python |
 | Data processing | Numpy, pandas |
 | Data warehouse | DuckDB, SQL Server |
