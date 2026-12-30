@@ -95,7 +95,7 @@ The main tables include:
 | `dim_grade` | Grade information and academic ordering. |
 | `dim_date` | Calendar attributes for reporting. |
 
-The grain of the fact table is one record per pupil per school day.
+The fact table contains one record per pupil per school day.
 
 This structure supports historical analysis of enrollment, student movements and changes in academic status.
 
