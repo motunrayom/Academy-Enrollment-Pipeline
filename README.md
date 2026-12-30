@@ -35,21 +35,10 @@ Both approaches are designed to produce a reporting table called StudentData, wh
 
 ```mermaid
 flowchart LR
-    G[datagen<br/>synthetic school year] --> X[monthly exports<br/>CSV]
-    X --> E[extract<br/>read as text,<br/>check columns]
-    E --> T[transform<br/>cleaning rules,<br/>reject bad rows]
-    T --> W
-    T -. counts per rule .-> Q[etl_data_quality]
-    T -. unusable rows .-> R[etl_rejected_row]
-    W --> V[reporting views] --> A[analysis queries]
-    V --> D[dashboard]
-    subgraph W[DuckDB warehouse]
-        F[fact_pupil_snapshot]
-        DA[dim_academy]
-        DG[dim_grade]
-        DD[dim_date]
-        DP[dim_pupil]
-    end
+    G[datagen] --> X[academy_snapshots_full_year.xlsx]
+    X --> S[SSIS package] --> SQL[(SQL Server<br/>dbo.StudentData)]
+    X --> P[Python pipeline] --> DW[(DuckDB<br/>StudentData view)]
+    SQL --> BI[Power BI]
 ```
 
 ## What the pipeline does
