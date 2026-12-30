@@ -25,7 +25,7 @@ Both approaches are designed to produce a reporting table called StudentData, wh
 | Programming | Python |
 | Data processing | Numpy, pandas |
 | Data warehouse | DuckDB, SQL Server |
-| Data modelling | STAR Schema |
+| Data modelling | Star Schema |
 | Reporting | Power BI |
 | ETL | Python, SQL, SSIS |
 | Testing | Pytest |
@@ -51,7 +51,7 @@ The generated dataset contains:
 - 33 academies.
 - Approximately 5,664 pupils.
 - 208 school days.
-- Approximately 917,747 pupil-day records.
+- 917,747 raw records and 917,603 after cleaning.
 - Student enrollment and academic progression information.
 - Deliberately introduced data inconsistencies to simulate real-world source-system challenges.
 
@@ -128,6 +128,7 @@ Some of the available views are:
 | `v_academy_reporting` | Tracks academy reporting activity and identifies academies that stop submitting data. |
 | `v_possible_duplicate_registrations` | Highlights potentially duplicated student registrations. |
 | `v_missing_export_days` | Identifies school days with missing exports. |
+| `StudentData` | The same flat table as SQL Server's dbo.StudentData, built by Python, used in Power BI for reporting |
 
 These views provide a foundation for analysing enrollment trends and monitoring school performance.
 
@@ -139,7 +140,7 @@ The resulting dataset can be used to answer the following business questions. SQ
 - What percentage of enrolled pupils are allowed into class?
 - Which academies have the highest number of pupils sent home due to unpaid fees?
 - How many new pupils join or leave an academy each month?
-- How long does it take academies to reach 80% enrollment participation after a new term begins?
+- How long does it take academies to get 80% of pupils back in class after a new term begins?
 - Which academies have stopped submitting their daily enrollment records?
 - How many pupils have progressed to the next grade, repeated a grade or failed to return?
 
@@ -168,6 +169,7 @@ academy-generate --xlsx-all
 ```
 
 The generated files will be available in `data/raw/exports/`
+
 ### 4. Run the Python ETL pipeline
 
 To load the consolidated Excel file:
@@ -200,7 +202,7 @@ To get started:
 2. Execute `sql/sqlserver/01_setup.sql` to create the database, tables and stored procedure.
 3. Open `ssis/AcademyEnrollment/AcademyEnrollment.sln` in Visual Studio with the SSIS Projects extension installed.
 4. Configure the SQL Server connection and Excel file path.
-5. Execute the `StudentData.dtsx package`.
+5. Execute the `StudentData.dtsx` package.
 
 The SSIS implementation uses a full reload rather than the date-based incremental replacement used by the Python implementation.
 
@@ -208,7 +210,7 @@ See ssis/README.md for the detailed setup instructions and current limitations.
 
 ## Power BI Reporting
 
-To demonstrate how the processed data can support actual business decisions, A Power BI dashboard was developed using the output of the enrollment pipeline.
+To demonstrate how the processed data can support actual business decisions, a Power BI dashboard was developed using the output of the enrollment pipeline.
 
 The dashboard provides an overview of student enrollment across the academies, with insights into enrollment trends, student movements, attendance eligibility and academy-level performance.
 
@@ -238,7 +240,7 @@ See `docs/data_quality.md` for the full breakdown.
 
 ```
 datagen/             synthetic data generator (generate.py, names.py)
-pipeline/            extract.py, transform.py, load.py, run.py, export.py
+pipeline/            extract.py, transform.py, load.py, run.py
 sql/duckdb/          schema.sql, views.sql, analysis.sql
 sql/sqlserver/       00_eda.sql, 01_setup.sql, 02_analysis.sql
 ssis/                SSIS project for the SQL Server edition (see ssis/README.md)
