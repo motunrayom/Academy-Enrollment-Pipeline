@@ -21,7 +21,7 @@ Both approaches are designed to produce a reporting table called StudentData, wh
 ## Technology Stack
 
 | Area | Technology |
-|------|-------|
+|----|----|
 | Programming | Python |
 | Data processing | Numpy, pandas |
 | Data warehouse | DuckDB, SQL Server |
