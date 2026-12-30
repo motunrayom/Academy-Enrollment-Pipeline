@@ -62,51 +62,47 @@ flowchart LR
     end
 ```
 
-- **Grain:** one row per pupil per school day.
-- **Loading:** one run per export file, replacing the snapshot dates the file contains. Re-loading a file changes nothing, and a new month extends the history. Each load is a single transaction.
-- **Audit:** every run and step is written to `etl_run` and `etl_step_log`, outside the load transaction, so failed runs are recorded too.
-
 ## What the pipeline does
 
-# 1. Data Generation
+### 1. Data Generation
 
 Rather than relying on actual student records, the project includes a data generator that creates synthetic school enrollment data.
 
 The generated dataset contains:
-- **33 academies.
-- **Approximately 5,664 pupils.
-- **208 school days.
-- **Approximately 917,747 pupil-day records.
-- **Student enrollment and academic progression information.
-- **Deliberately introduced data inconsistencies to simulate real-world source-system challenges.
+- 33 academies.
+- Approximately 5,664 pupils.
+- 208 school days.
+- Approximately 917,747 pupil-day records.
+- Student enrollment and academic progression information.
+- Deliberately introduced data inconsistencies to simulate real-world source-system challenges.
 
 The generator also maintains a separate file containing the original expected values. This makes it possible to validate whether the transformation logic is producing the expected results.
 
-# 2. Data Extraction and Cleaning
+### 2. Data Extraction and Cleaning
 
 The Python pipeline extracts data from Excel and CSV files, validates the source structure and applies a series of transformation rules.
 
 Some of the issues handled include:
 
-- **Inconsistent academy names, such as Dele-DE and Dele.
+- Inconsistent academy names, such as Dele-DE and Dele.
 
-- **Inconsistent grade formats, such as Primary6 and Primary 6.
+- Inconsistent grade formats, such as Primary6 and Primary 6.
 
-- **Inconsistent student name casing and formatting.
+- Inconsistent student name casing and formatting.
 
-- **Lowercase and invalid stream values.
+- Lowercase and invalid stream values.
 
-- **Duplicate student records for the same school day.
+- Duplicate student records for the same school day.
 
-- **Missing student IDs and snapshot dates.
+- Missing student IDs and snapshot dates.
 
-- **Invalid grade references.
+- Invalid grade references.
 
 Records that cannot be reliably processed are rejected with corresponding reasons. Other data-quality issues are flagged for investigation rather than automatically corrected.
 
 This distinction is important because not every unusual record is necessarily incorrect.
 
-# 3. Data Modelling and Warehousing
+### 3. Data Modelling and Warehousing
 
 The cleaned data is loaded into a DuckDB warehouse using a star schema.
 
@@ -124,7 +120,7 @@ The grain of the fact table is one record per pupil per school day.
 
 This structure supports historical analysis of enrollment, student movements and changes in academic status.
 
-# 4. ETL Logging and Data Quality Monitoring
+### 4. ETL Logging and Data Quality Monitoring
 
 The pipeline also includes logging and audit mechanisms to make processing easier to monitor and troubleshoot.
 
@@ -139,7 +135,7 @@ The loading process also uses database transactions to prevent partially complet
 
 For the Python implementation, loading the same export again replaces the affected snapshot dates rather than creating duplicate records. New dates can be added without replacing the entire historical dataset.
 
-# 5. Reporting and Analysis
+### 5. Reporting and Analysis
 
 The warehouse includes reporting views designed to simplify downstream analysis.
 
@@ -168,9 +164,9 @@ The resulting dataset can be used to answer the following business questions. SQ
 - Which academies have stopped submitting their daily enrollment records?
 - How many pupils have progressed to the next grade, repeated a grade or failed to return?
 
-# Getting Started
+## Getting Started
 
-# 1. Clone the repository
+### 1. Clone the repository
 
 ```
 git clone https://github.com/motunrayom/Academy-Enrollment-Pipeline.git
@@ -179,13 +175,13 @@ cd Academy-Enrollment-Pipeline
 
 ```
 
-# 2. Install dependencies
+### 2. Install dependencies
 
 ```
 pip install -e ".[dev]"
 ```
 
-# 3. Generate the synthetic dataset
+### 3. Generate the synthetic dataset
 
 To generate the full academic year as monthly CSV files and a consolidated Excel file:
 
@@ -194,7 +190,7 @@ academy-generate --xlsx-all
 ```
 
 The generated files will be available under in `data/raw/exports/`
-# 4. Run the Python ETL pipeline
+### 4. Run the Python ETL pipeline
 
 To load the consolidated Excel file:
 
@@ -211,7 +207,7 @@ academy-load --full-refresh
 
 ```
 
-# 5. Run the tests
+### 5. Run the tests
 
 ```
 
@@ -220,7 +216,7 @@ pytest
 ```
 The tests cover individual transformation rules, pipeline execution and validation against the synthetic data generator's expected values.
 
-# Running the SQL Server / SSIS Implementation
+## Running the SQL Server / SSIS Implementation
 
 The repository also includes an SSIS implementation for users who want to explore the Microsoft data engineering stack.
 
@@ -236,7 +232,7 @@ The SSIS implementation uses a full reload rather than the date-based incrementa
 
 See ssis/README.md for the detailed setup instructions and current limitations.
 
-# Power BI Reporting
+## Power BI Reporting
 
 To demonstrate how the processed data can support actual business decisions, A Power BI dashboard was developed using the output of the enrollment pipeline.
 
@@ -254,7 +250,7 @@ The dashboard provides an overview of student enrollment across the academies, w
 
 See docs/power_bi.md for the setup instructions and DAX measures.
 
-# Testing and Data Quality
+## Testing and Data Quality
 
 Data quality is a major part of this project.
 
