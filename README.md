@@ -216,7 +216,7 @@ The dashboard provides an overview of student enrollment across the academies, w
 
 ### 1. Enrollment Overview
 
-![Overview page](images/enrollment_overview.png)
+![Overview page](images/enrollment_overview.PNG)
 
 ### 2. Academy lookup
 
