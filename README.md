@@ -151,7 +151,6 @@ The resulting dataset can be used to answer the following business questions. SQ
 git clone https://github.com/motunrayom/Academy-Enrollment-Pipeline.git
 
 cd Academy-Enrollment-Pipeline
-
 ```
 
 ### 2. Install dependencies
@@ -175,7 +174,6 @@ To load the consolidated Excel file:
 
 ```
 academy-load --input data/raw/exports/academy_snapshots_full_year.xlsx --full-refresh
-
 ```
 The pipeline will extract, clean and load the data into the DuckDB warehouse.
 
@@ -183,15 +181,12 @@ Alternatively, you can load the monthly CSV files directly by running:
 
 ```
 academy-load --full-refresh
-
 ```
 
 ### 5. Run the tests
 
 ```
-
 pytest
-
 ```
 The tests cover individual transformation rules, pipeline execution and validation against the synthetic data generator's expected values.
 
