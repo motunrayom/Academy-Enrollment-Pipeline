@@ -216,11 +216,11 @@ The dashboard provides an overview of student enrollment across the academies, w
 
 ### 1. Enrollment Overview
 
-![Overview page: ](images/enrollment_overview.png)
+![Overview page](images/enrollment_overview.png)
 
 ### 2. Academy lookup
 
-![academy_lookup: ](images/academy_lookup.png)
+![academy_lookup](images/academy_lookup.PNG)
 
 See docs/power_bi.md for the setup instructions and DAX measures.
 
